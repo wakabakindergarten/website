@@ -312,6 +312,44 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 @media(max-width:980px){.ig{grid-template-columns:1fr 1fr}.ig-text{grid-column:1/-1}.ig-qr{justify-self:center}}
 @media(max-width:600px){.ig{grid-template-columns:1fr;padding:24px 20px}.ig-qr{display:none}.ig-feed{transform:none}.ig-btn{width:100%;justify-content:center}}
 
+/* わかばっこ展カウントダウン */
+#wkcd{padding:30px 0 0}
+#wkcd .cd{position:relative;background:#fff8e6;border:2px dashed #f0cf72;border-radius:30px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:8px 26px;padding:26px 30px 20px}
+#wkcd .cd-tag{display:inline-block;background:var(--sprout);color:#3a2e00;font-weight:900;font-size:13px;border-radius:999px;padding:1px 14px}
+#wkcd h2{margin:10px 0 0;color:var(--deep);font-weight:900;line-height:1.25;letter-spacing:.02em}
+#wkcd .cd-t1{display:block;font-size:clamp(24px,3vw,32px)}
+#wkcd .cd-t2{display:flex;align-items:center;gap:0 .14em;margin-top:8px;font-size:clamp(30px,4vw,42px);white-space:nowrap}
+#wkcd .cd-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;padding:0 .16em;border-radius:999px;background:#e0735a;color:#fff;font-size:clamp(56px,7.4vw,80px);line-height:1;box-shadow:0 6px 0 #c4563f;animation:wkPop 3.4s ease-in-out infinite}
+#wkcd.today .cd-t2{font-size:clamp(30px,4vw,40px)}
+#wkcd .cd-date{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;background:#fff;border-radius:999px;padding:5px 18px;font-weight:900;color:var(--deep);font-size:16px;box-shadow:0 3px 0 #f0dca0}
+#wkcd .cd-date svg{width:18px;height:18px;color:var(--leaf)}
+#wkcd .cd-msg{margin:12px 0 0;color:var(--sub);font-size:17px;word-break:keep-all}
+#wkcd .cd-art{margin:0}
+#wkcd .cd-svg{display:block;width:100%;height:auto;overflow:visible}
+#wkcd .fl{transform-box:fill-box;transform-origin:50% 0;animation:wkFlag 2.6s ease-in-out infinite alternate}
+#wkcd .tw{transform-box:fill-box;transform-origin:50% 50%;animation:wkTw 2.4s ease-in-out infinite}
+#wkcd .ham{transform-box:view-box;transform-origin:140px 166px;animation:wkHam 1.15s linear infinite}
+#wkcd .ton{transform-box:fill-box;transform-origin:30% 70%;animation:wkTon 1.15s linear infinite}
+#wkcd .headA{transform-box:view-box;transform-origin:112px 142px;animation:wkBob 1.15s ease-in-out infinite}
+#wkcd .boxarm{transform-box:view-box;transform-origin:284px 166px;animation:wkBox 2.6s ease-in-out infinite}
+#wkcd .peta{transform-box:fill-box;transform-origin:50% 50%;animation:wkPeta 2.6s linear infinite}
+#wkcd .headB{transform-box:view-box;transform-origin:310px 142px;animation:wkNod 2.6s ease-in-out infinite}
+@keyframes wkFlag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes wkTw{0%,100%{opacity:.25;transform:scale(.55)}50%{opacity:1;transform:scale(1)}}
+@keyframes wkHam{0%{transform:rotate(-50deg);animation-timing-function:ease-in-out}45%{transform:rotate(-56deg);animation-timing-function:cubic-bezier(.55,0,1,.6)}60%{transform:rotate(2deg);animation-timing-function:ease-out}66%{transform:rotate(-4deg)}72%,84%{transform:rotate(0)}100%{transform:rotate(-50deg)}}
+@keyframes wkTon{0%,58%{opacity:0;transform:scale(.5)}63%{opacity:1;transform:scale(1.2)}72%{opacity:1;transform:scale(1)}88%,100%{opacity:0;transform:scale(1)}}
+@keyframes wkBob{0%,52%,100%{transform:translateY(0)}62%{transform:translateY(1.6px)}}
+@keyframes wkBox{0%,12%{transform:rotate(0)}42%,56%{transform:rotate(11deg)}72%{transform:rotate(-1.5deg)}78%,100%{transform:rotate(0)}}
+@keyframes wkPeta{0%,68%{opacity:0;transform:scale(.5)}74%{opacity:1;transform:scale(1.15)}82%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(1)}}
+@keyframes wkNod{0%,12%,78%,100%{transform:rotate(0)}48%{transform:rotate(-4deg)}}
+@keyframes wkPop{0%,76%,100%{transform:rotate(0) scale(1)}82%{transform:rotate(-8deg) scale(1.06)}88%{transform:rotate(6deg) scale(1.06)}94%{transform:rotate(-2deg) scale(1)}}
+@media(max-width:760px){
+ #wkcd{padding-top:24px}
+ #wkcd .cd{grid-template-columns:1fr;padding:22px 18px 16px;text-align:center}
+ #wkcd .cd-t2{justify-content:center}
+ #wkcd .cd-art{max-width:440px;margin:4px auto 0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){#wkcd .cd-n,#wkcd .cd-svg *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -342,6 +380,100 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 <li><a href="azukari.html"><time>2026.4</time><span class="tx">預かり保育の時間が17時までとなりました。園庭開放を始めます</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 </ul>
 </div></div></section>
+
+<section id="wkcd" data-date="2026-12-13" aria-labelledby="wkcd-h"><div class="wrap"><div class="cd">
+<div class="cd-tx">
+<span class="cd-tag">作品展</span>
+<h2 id="wkcd-h"><span class="cd-t1">わかばっこ展まで</span><span class="cd-t2">あと<b class="cd-n" id="wkcd-n">10</b>日！</span></h2>
+<p class="cd-date"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>12月13日（日）</p>
+<p class="cd-msg hand">子どもたちは今、<wbr>作品づくりの真っ最中！</p>
+</div>
+<figure class="cd-art"><svg class="cd-svg" viewBox="0 0 420 280" role="img" aria-label="トンカチでくぎを打つ子どもと、空き箱をくっつけて作品をつくる子どものイラスト" stroke="#3a4a3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="210" cy="170" rx="206" ry="104" fill="#fdeabb" stroke="none"/>
+<path d="M10 24Q210 58 410 24" fill="none" stroke="#b99a6b" stroke-width="1.6"/>
+<g stroke-width="1.6">
+<path class="fl" style="animation-delay:-0.00s" d="M20.0 27.2h20l-10 19z" fill="#e8503a"/>
+<path class="fl" style="animation-delay:-0.35s" d="M56.0 32.2h20l-10 19z" fill="#f6c431"/>
+<path class="fl" style="animation-delay:-0.70s" d="M92.0 36.0h20l-10 19z" fill="#5fb7c8"/>
+<path class="fl" style="animation-delay:-1.05s" d="M128.0 38.8h20l-10 19z" fill="#7cc36a"/>
+<path class="fl" style="animation-delay:-1.40s" d="M164.0 40.4h20l-10 19z" fill="#f08aa8"/>
+<path class="fl" style="animation-delay:-1.75s" d="M200.0 41.0h20l-10 19z" fill="#e8503a"/>
+<path class="fl" style="animation-delay:-2.10s" d="M236.0 40.4h20l-10 19z" fill="#f6c431"/>
+<path class="fl" style="animation-delay:-2.45s" d="M272.0 38.8h20l-10 19z" fill="#5fb7c8"/>
+<path class="fl" style="animation-delay:-2.80s" d="M308.0 36.0h20l-10 19z" fill="#7cc36a"/>
+<path class="fl" style="animation-delay:-3.15s" d="M344.0 32.2h20l-10 19z" fill="#f08aa8"/>
+<path class="fl" style="animation-delay:-3.50s" d="M380.0 27.2h20l-10 19z" fill="#e8503a"/>
+</g>
+<path class="tw" d="M54 88l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f6c431" stroke="none"/>
+<path class="tw" style="animation-delay:-.8s" d="M376 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f6c431" stroke="none"/>
+<path class="tw" style="animation-delay:-1.6s" d="M196 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f08aa8" stroke="none"/>
+<path class="tw" style="animation-delay:-1.2s" d="M384 146l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#5fb7c8" stroke="none"/>
+<path d="M104 138h16v16h-16z" fill="#ffe9d6"/>
+<path d="M98 150Q112 157 126 150L144 164Q155 182 155 208H69Q69 182 80 164Z" fill="#8cc3ea"/>
+<path d="M98 151q3.5 3.5 7 0t7 0 7 0 7 0" fill="none" stroke="#4f86b5" stroke-width="1.5"/>
+<g class="headA">
+<circle cx="112" cy="116" r="27" fill="#ffe9d6"/>
+<path d="M85 118C83 93 96 82 112 82S141 93 139 118C137 110 133 105 127 102C121 108 106 109 98 102C92 105 88 111 85 118Z" fill="#3d2f2a"/>
+<path d="M108 84q1-8 9-9q-3 5-2 9" fill="#3d2f2a" stroke-width="1.8"/>
+<circle cx="103" cy="124" r="2.7" fill="#3a4a3e" stroke="none"/><circle cx="121" cy="124" r="2.7" fill="#3a4a3e" stroke="none"/>
+<circle cx="96" cy="132" r="4" fill="#f7b3a8" stroke="none"/><circle cx="128" cy="132" r="4" fill="#f7b3a8" stroke="none"/>
+<path d="M108 135q4 3 8 0" fill="none" stroke-width="2"/>
+</g>
+<path d="M302 138h16v16h-16z" fill="#ffe9d6"/>
+<path d="M296 150Q310 157 324 150L342 164Q353 182 353 208H267Q267 182 278 164Z" fill="#8cc3ea"/>
+<path d="M296 151q3.5 3.5 7 0t7 0 7 0 7 0" fill="none" stroke="#4f86b5" stroke-width="1.5"/>
+<g class="headB">
+<ellipse cx="281" cy="135" rx="8" ry="11" fill="#3d2f2a"/>
+<ellipse cx="339" cy="135" rx="8" ry="11" fill="#3d2f2a"/>
+<circle cx="310" cy="116" r="27" fill="#ffe9d6"/>
+<path d="M283 117C281 93 294 83 310 83S339 93 337 117C335 109 331 103 324 100C316 106 302 107 293 100C288 104 285 110 283 117Z" fill="#3d2f2a"/>
+<path d="M276 121l6 4-6 4zM288 121l-6 4 6 4zM332 121l6 4-6 4zM344 121l-6 4 6 4z" fill="#9fd0ee" stroke-width="1.6"/>
+<circle cx="300" cy="121" r="2.7" fill="#3a4a3e" stroke="none"/><circle cx="317" cy="121" r="2.7" fill="#3a4a3e" stroke="none"/>
+<circle cx="295" cy="129" r="4" fill="#f7b3a8" stroke="none"/><circle cx="325" cy="129" r="4" fill="#f7b3a8" stroke="none"/>
+<path d="M302 130q5 4.5 10 0" fill="none" stroke-width="2"/>
+</g>
+<path d="M4 198h412v15H4z" fill="#dcae78"/>
+<path d="M4 213h412v8H4z" fill="#b98550"/>
+<path d="M28 221v52M392 221v52" stroke="#9c6c3e" stroke-width="8"/>
+<path d="M100 207l6-9h70l6 9z" fill="#efd5a6"/>
+<path d="M100 207h82v4h-82z" fill="#d4b07a"/>
+<path d="M114 200l14-1 14 1" fill="none" stroke="#f08a24" stroke-width="1.6"/>
+<path d="M114 204v-5M128 203v-5M142 204v-5M164 204v-4" stroke="#7d8a93" stroke-width="2.2"/>
+<path d="M196 178h13v24h-13z" fill="#f6f1e7"/>
+<ellipse cx="202.5" cy="178" rx="6.5" ry="2.4" fill="#fff"/>
+<rect x="212" y="170" width="60" height="32" rx="2" fill="#e8503a"/>
+<rect x="222" y="179" width="26" height="12" rx="1.5" fill="#fff" stroke="none" opacity=".85"/>
+<rect x="220" y="150" width="46" height="20" rx="2" fill="#f6c431"/>
+<rect x="226" y="134" width="36" height="16" rx="2" fill="#5fb7c8"/>
+<path d="M238 163h12v14h-12zM241 145h10v10h-10z" fill="#efe2c4" stroke="none" opacity=".95"/>
+<path d="M84 166Q90 188 105 196" fill="none" stroke="#3a4a3e" stroke-width="14"/><path d="M84 166Q90 188 105 196" fill="none" stroke="#8cc3ea" stroke-width="9.6"/>
+<circle cx="107" cy="197" r="6" fill="#ffe9d6"/>
+<g class="ham">
+<path d="M140 166Q145 176 148 182" fill="none" stroke="#3a4a3e" stroke-width="14"/><path d="M140 166Q145 176 148 182" fill="none" stroke="#8cc3ea" stroke-width="9.6"/>
+<path d="M150 184L166 191" stroke="#3a4a3e" stroke-width="6.6"/><path d="M150 184L166 191" stroke="#c38a4f" stroke-width="3.2"/>
+<rect x="162" y="185" width="9" height="15" rx="2" fill="#9aa7b0" transform="rotate(24 166.5 192.5)"/>
+<circle cx="150" cy="184" r="6" fill="#ffe9d6"/>
+</g>
+<g class="ton">
+<path d="M172 190l7-4M174 197h8M170 183l3-7" fill="none" stroke="#e0735a" stroke-width="2"/>
+<text x="166" y="160" font-size="15" fill="#e0735a" stroke="none" font-family="Yomogi,'Zen Maru Gothic',sans-serif">トン！</text>
+</g>
+<path d="M336 166Q343 186 334 196" fill="none" stroke="#3a4a3e" stroke-width="14"/><path d="M336 166Q343 186 334 196" fill="none" stroke="#8cc3ea" stroke-width="9.6"/>
+<circle cx="333" cy="197" r="6" fill="#ffe9d6"/>
+<circle cx="352" cy="196" r="8" fill="#e9dcc0"/><circle cx="352" cy="196" r="3.4" fill="#fdeabb"/>
+<g class="boxarm">
+<rect x="228" y="114" width="32" height="20" rx="2" fill="#7cc36a"/>
+<path d="M234 120h14" fill="none" stroke="#e6f4d6" stroke-width="2"/>
+<path d="M284 168Q260 162 264 132" fill="none" stroke="#3a4a3e" stroke-width="14"/><path d="M284 168Q260 162 264 132" fill="none" stroke="#8cc3ea" stroke-width="9.6"/>
+<circle cx="264" cy="127" r="6" fill="#ffe9d6"/>
+</g>
+<g class="peta">
+<path d="M222 118l-6-3M222 126h-7" fill="none" stroke="#3f8f3a" stroke-width="2"/>
+<text x="222" y="102" font-size="14" fill="#3f8f3a" stroke="none" font-family="Yomogi,'Zen Maru Gothic',sans-serif">ペタッ</text>
+</g>
+</svg></figure>
+</div></div></section>
+<script>(function(){var s=document.getElementById('wkcd');if(!s)return;var p=s.getAttribute('data-date').split('-'),ev=Date.UTC(+p[0],p[1]-1,+p[2]),j=new Date(Date.now()+324e5),d=Math.round((ev-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/864e5);if(d<0){s.hidden=true;return}if(d===0){s.classList.add('today');document.getElementById('wkcd-h').innerHTML='<span class="cd-t1">今日は</span><span class="cd-t2">わかばっこ展！</span>';return}document.getElementById('wkcd-n').textContent=d})();</script>
 
 <section id="guide"><div class="wrap">
 <div class="sh"><h2 class="hand"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg>知りたいことから探す</h2></div>
