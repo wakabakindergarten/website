@@ -315,14 +315,20 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 /* わかばっこ展カウントダウン */
 #wkcd{padding:30px 0 0}
 #wkcd .cd{position:relative;background:#fff8e6;border:2px dashed #f0cf72;border-radius:30px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:8px 26px;padding:26px 30px 20px}
-#wkcd h2{margin:0;color:var(--deep);font-weight:900;line-height:1.25;letter-spacing:.02em}
-#wkcd .cd-t1{display:block;font-size:clamp(24px,3vw,32px)}
-#wkcd .cd-t2{display:flex;align-items:center;gap:0 .14em;margin-top:8px;font-size:clamp(30px,4vw,42px);white-space:nowrap}
-#wkcd .cd-n{display:inline-flex;align-items:center;justify-content:center;min-width:1.5em;height:1.5em;padding:0 .16em;border-radius:999px;background:#e0735a;color:#fff;font-size:clamp(56px,7.4vw,80px);line-height:1;box-shadow:0 6px 0 #c4563f;animation:wkPop 3.4s ease-in-out infinite}
-#wkcd.today .cd-t2{font-size:clamp(30px,4vw,40px)}
-#wkcd .cd-date{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;background:#fff;border-radius:999px;padding:5px 18px;font-weight:900;color:var(--deep);font-size:16px;box-shadow:0 3px 0 #f0dca0}
-#wkcd .cd-date svg{width:18px;height:18px;color:var(--leaf)}
-#wkcd .cd-msg{margin:12px 0 0;color:var(--sub);font-size:17px;word-break:keep-all}
+#wkcd h2{margin:0;color:var(--deep);font-weight:900;line-height:1.35;letter-spacing:.02em;font-size:clamp(26px,3.4vw,34px);word-break:keep-all}
+#wkcd .cd-lead{margin:16px 0 0;font-size:15.5px;line-height:1.9}
+#wkcd .cd-open{margin:12px 0 0;background:#fff;border-radius:16px;padding:10px 16px;font-size:15px;font-weight:700;color:var(--deep);line-height:1.8;word-break:keep-all}
+#wkcd .cd-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-weight:700;font-size:14px;color:var(--deep);text-decoration:none;border-bottom:2px solid var(--sprout)}
+#wkcd .cd-link svg{width:15px;height:15px;color:var(--leaf)}
+#wkcd .cd-date{display:inline-flex;align-items:center;gap:12px;margin:16px 0 4px;background:#e0735a;color:#fff;border-radius:22px;padding:6px 10px 8px 22px;box-shadow:0 6px 0 #c4563f;font-weight:900}
+#wkcd .cd-md{font-size:20px;letter-spacing:.02em;line-height:1;white-space:nowrap}
+#wkcd .cd-md b{font-size:clamp(40px,5vw,50px);margin:0 3px}
+#wkcd .cd-wd{background:#fff;color:#d0583f;border-radius:999px;padding:3px 14px;font-size:16px;white-space:nowrap}
+#wkcd .cd-time{margin:10px 0 0}
+#wkcd .cd-hours{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;font-weight:900;color:var(--deep);font-size:15px}
+#wkcd .cd-hours svg{width:18px;height:18px;color:var(--leaf)}
+#wkcd .cd-hours span{background:var(--mist);border-radius:999px;padding:1px 12px;white-space:nowrap}
+#wkcd .cd-note{margin:6px 0 0;font-size:13.5px;color:var(--sub);word-break:keep-all}
 #wkcd .cd-art{margin:0}
 #wkcd .cd-svg{display:block;width:100%;height:auto;overflow:visible}
 #wkcd .fl{transform-box:fill-box;transform-origin:50% 0;animation:wkFlag 2.6s ease-in-out infinite alternate}
@@ -341,14 +347,16 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 @keyframes wkBox{0%,12%{transform:rotate(0)}42%,56%{transform:rotate(11deg)}72%{transform:rotate(-1.5deg)}78%,100%{transform:rotate(0)}}
 @keyframes wkPeta{0%,68%{opacity:0;transform:scale(.5)}74%{opacity:1;transform:scale(1.15)}82%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(1)}}
 @keyframes wkNod{0%,12%,78%,100%{transform:rotate(0)}48%{transform:rotate(-4deg)}}
-@keyframes wkPop{0%,76%,100%{transform:rotate(0) scale(1)}82%{transform:rotate(-8deg) scale(1.06)}88%{transform:rotate(6deg) scale(1.06)}94%{transform:rotate(-2deg) scale(1)}}
 @media(max-width:760px){
  #wkcd{padding-top:24px}
- #wkcd .cd{grid-template-columns:1fr;padding:22px 18px 16px;text-align:center}
- #wkcd .cd-t2{justify-content:center}
+ #wkcd .cd{grid-template-columns:1fr;padding:22px 18px 16px}
+ #wkcd h2{text-align:center}
+ #wkcd .cd-hours{justify-content:center}
+ #wkcd .cd-note{text-align:center}
+ #wkcd .cd-date{display:flex;width:fit-content;margin-left:auto;margin-right:auto}
  #wkcd .cd-art{max-width:440px;margin:4px auto 0;width:100%}
 }
-@media(prefers-reduced-motion:reduce){#wkcd .cd-n,#wkcd .cd-svg *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#wkcd .cd-svg *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -382,9 +390,12 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 
 <section id="wkcd" data-date="2026-12-13" aria-labelledby="wkcd-h"><div class="wrap"><div class="cd">
 <div class="cd-tx">
-<h2 id="wkcd-h"><span class="cd-t1">わかばっこ展まで</span><span class="cd-t2">あと<b class="cd-n" id="wkcd-n">10</b>日！</span></h2>
-<p class="cd-date"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>12月13日（日）</p>
-<p class="cd-msg hand">子どもたちは今、<wbr>作品づくりの真っ最中！</p>
+<h2 id="wkcd-h">わかばっこ展を<wbr>開催します</h2>
+<p class="cd-date"><span class="cd-md"><b>12</b>月<b>13</b>日</span><span class="cd-wd">日曜日</span></p>
+<div class="cd-time"><p class="cd-hours"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>9:00〜12:00</span><span>13:00〜16:00</span></p><p class="cd-note">※12:00〜13:00はお昼休憩のため、<wbr>園内を施錠します。</p></div>
+<p class="cd-lead">わかばっこ展は、わかば幼稚園の作品展です。子どもたちが日頃の自由作業の中で取り組んできた作品を展示します。</p>
+<p class="cd-open">保護者の方はもちろん、<wbr>一般の方もご覧いただけます。<wbr>どうぞお気軽にお越しください。</p>
+<a class="cd-link" href="jiyusagyo.html">自由作業について見る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </div>
 <figure class="cd-art"><svg class="cd-svg" viewBox="0 0 420 280" role="img" aria-label="トンカチでくぎを打つ子どもと、空き箱をくっつけて作品をつくる子どものイラスト" stroke="#3a4a3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 <ellipse cx="210" cy="170" rx="206" ry="104" fill="#fdeabb" stroke="none"/>
@@ -471,7 +482,7 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 </g>
 </svg></figure>
 </div></div></section>
-<script>(function(){var s=document.getElementById('wkcd');if(!s)return;var p=s.getAttribute('data-date').split('-'),ev=Date.UTC(+p[0],p[1]-1,+p[2]),j=new Date(Date.now()+324e5),d=Math.round((ev-Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()))/864e5);if(d<0){s.hidden=true;return}if(d===0){s.classList.add('today');document.getElementById('wkcd-h').innerHTML='<span class="cd-t1">今日は</span><span class="cd-t2">わかばっこ展！</span>';return}document.getElementById('wkcd-n').textContent=d})();</script>
+<script>(function(){var s=document.getElementById('wkcd');if(!s)return;var p=s.getAttribute('data-date').split('-'),j=new Date(Date.now()+324e5);if(Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate())>Date.UTC(+p[0],p[1]-1,+p[2]))s.hidden=true})();</script>
 
 <section id="guide"><div class="wrap">
 <div class="sh"><h2 class="hand"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg>知りたいことから探す</h2></div>
