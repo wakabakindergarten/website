@@ -376,8 +376,15 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 <li><a href="green.html"><time>2026.6</time><span class="tx">7月よりプレスクールグリーンの週3回コースが始まります</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 <li><a href="oyako.html"><time>2026.5</time><span class="tx">5月11日（月）の親子ひろばでは園説明会も行う予定です</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 <li><a href="azukari.html"><time>2026.4</time><span class="tx">預かり保育の時間が17時までとなりました。園庭開放を始めます</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
-</ul>
-</div></div></section>
+</ul></div></div></section>
+<script src="oyako-events.js"></script>
+<script>/* 親子ひろば・園庭開放の1週間前から前日まで、お知らせの先頭にNewマーク付きで表示（当日になると消える） */
+(function(){var L=window.WAKABA_OYAKO,ul=document.querySelector('#news ul');if(!L||!ul)return;
+var D=864e5,j=new Date(Date.now()+324e5),t0=Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()),W='日月火水木金土',h='';
+L.forEach(function(e){var p=e[0].split('-'),t=Date.UTC(+p[0],p[1]-1,+p[2]),n=(t-t0)/D;if(n<1||n>7)return;
+h+='<li><a href="oyako.html"><time>'+j.getUTCFullYear()+'.'+(j.getUTCMonth()+1)+'</time><span class="tx"><span class="new">New</span>'+(+p[1])+'月'+(+p[2])+'日（'+W.charAt(new Date(t).getUTCDay())+'）10:00〜11:00に'+e[1]+'を行います（'+(e[1]==='親子ひろば'?'要予約':'予約不要')+'）</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>';});
+if(h)ul.insertAdjacentHTML('afterbegin',h);})();
+</script>
 
 <section id="guide"><div class="wrap">
 <div class="sh"><h2 class="hand"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg>知りたいことから探す</h2></div>

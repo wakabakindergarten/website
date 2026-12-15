@@ -207,9 +207,10 @@ h3.hand,h4.hand{font-weight:700!important}
 </section>
 </div>
 
+<script src="oyako-events.js"></script>
 <script>
 (function(){
-var EV=[["2026-11-06", "親子ひろば"], ["2026-11-13", "園庭開放"], ["2026-11-20", "親子ひろば"], ["2026-12-04", "親子ひろば"], ["2026-12-11", "園庭開放"], ["2026-12-18", "親子ひろば"], ["2027-01-15", "親子ひろば"], ["2027-01-22", "園庭開放"], ["2027-01-29", "親子ひろば"], ["2027-02-19", "親子ひろば"], ["2027-02-26", "親子ひろば"]];
+var EV=(window.WAKABA_OYAKO||[]).map(function(e){return e.slice()});
 var now=new Date();var t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
 var cells=document.querySelectorAll('td[data-d]');
 [].forEach.call(cells,function(td){var p=td.dataset.d.split('-');var t=new Date(+p[0],+p[1]-1,+p[2]).getTime();
