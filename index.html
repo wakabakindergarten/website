@@ -312,7 +312,32 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 @media(max-width:980px){.ig{grid-template-columns:1fr 1fr}.ig-text{grid-column:1/-1}.ig-qr{justify-self:center}}
 @media(max-width:600px){.ig{grid-template-columns:1fr;padding:24px 20px}.ig-qr{display:none}.ig-feed{transform:none}.ig-btn{width:100%;justify-content:center}}
 
+/* ===== クリスマス装飾 ここから（12月25日を過ぎると自動で消えます） ===== */
+.xm{display:none}
+.xmas .xm{display:block;position:absolute;pointer-events:none;background:center/contain no-repeat}
+.xmas .xm-snow{inset:0;z-index:1;overflow:hidden;background:none}
+.xm-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:xmFall linear infinite}
+@keyframes xmFall{to{transform:translate3d(var(--x,20px),720px,0)}}
+#news .wrap{position:relative}
+.xmas .xm-globe{right:64px;bottom:calc(100% - 8px);width:160px;aspect-ratio:618/759;background-image:url(images/08b46a3ba827.webp)}
+.xm-globe span{position:absolute;left:3%;top:2%;width:94%;height:66%;border-radius:50% 50% 0 0/62% 62% 0 0;overflow:hidden}
+.xm-globe i{position:absolute;top:-4px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(80,130,120,.45);animation:xmGlobe 6s linear infinite}
+@keyframes xmGlobe{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(7px,124px)}}
+.xmas .xm-snowman{right:max(24px,calc(50% - 480px));top:-92px;width:60px;aspect-ratio:258/327;background-image:url(images/40170396b4f3.webp)}
+.xmas .xm-tree2{right:max(92px,calc(50% - 410px));top:-94px;width:52px;aspect-ratio:234/357;background-image:url(images/ab05d36a3228.webp)}
+@media(max-width:700px){
+ .xmas .hero{padding-bottom:156px}
+ .xmas .xm-globe{right:30px;width:90px}
+ .xm-globe i{width:3px;height:3px;animation-name:xmGlobeS}
+ .xmas .xm-snowman{top:-82px;width:50px}
+ .xmas .xm-tree2{top:-84px;width:45px;right:84px}
+}
+@media(min-width:701px) and (max-width:1000px){.xmas .xm-globe{width:146px;right:44px}}
+@keyframes xmGlobeS{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(4px,68px)}}
+@media(prefers-reduced-motion:reduce){.xmas .xm-snow,.xm-globe i{display:none}}
+/* ===== クリスマス装飾 ここまで ===== */
 </style>
+<script>/* クリスマス装飾：日本時間の2026年12月25日まで表示 */if(Date.now()<Date.UTC(2026,11,25,15))document.documentElement.classList.add('xmas')</script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -322,14 +347,14 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="slides" aria-hidden="true"><div class="slide" style="background-image:url(images/6f920512cd45.jpg);background-position:center 30%;animation-delay:0s"></div><div class="slide" style="background-image:url(images/ea5d7bb4a2fd.jpg);background-position:center;animation-delay:6s"></div><div class="slide slide-trike" style="background-image:url(images/afb99399111b.jpg);animation-delay:12s"></div><div class="slide" style="background-image:url(images/ce2b03d5544d.jpg);background-position:center 40%;animation-delay:18s"></div><div class="slide" style="background-image:url(images/d6c94189bfc5.jpg);background-position:center 72%;animation-delay:24s"></div></div><div class="shade"></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 38C180 8 360 6 540 26s360 40 540 22 270-36 360-30V70H0z"/></svg><div class="wrap hero-in">
+<div class="hero"><div class="slides" aria-hidden="true"><div class="slide" style="background-image:url(images/6f920512cd45.jpg);background-position:center 30%;animation-delay:0s"></div><div class="slide" style="background-image:url(images/ea5d7bb4a2fd.jpg);background-position:center;animation-delay:6s"></div><div class="slide slide-trike" style="background-image:url(images/afb99399111b.jpg);animation-delay:12s"></div><div class="slide" style="background-image:url(images/ce2b03d5544d.jpg);background-position:center 40%;animation-delay:18s"></div><div class="slide" style="background-image:url(images/d6c94189bfc5.jpg);background-position:center 72%;animation-delay:24s"></div></div><div class="shade"></div><span class="xm xm-snow" aria-hidden="true"></span><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 38C180 8 360 6 540 26s360 40 540 22 270-36 360-30V70H0z"/></svg><div class="wrap hero-in">
 <h1 class="catch"><span class="row1"><span class="lf lfl"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span><span class="l1">出会いを</span></span><span class="l2">大切にする<wbr>保育</span><span class="lf lfr"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span></h1>
 <p>社会に出てからも伸びていく「生きる力」を持った子どもを育てる、千種区の幼稚園です。昭和28年の創立から、子どものことを<span style="white-space:nowrap">一番に</span>考える保育を続けています。</p>
 </div>
 </div>
 
 
-<section id="news"><div class="wrap"><div class="news">
+<section id="news"><div class="wrap"><span class="xm xm-globe" aria-hidden="true"><span></span></span><div class="news">
 <div class="news-h"><h2 class="hand">お知らせ<small>NEWS</small></h2><p>説明会・体験会や、各ページの更新をお知らせします。</p><a class="news-all" href="news.html">お知らせ一覧<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><span class="deco"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span></div>
 <ul>
 <li><a href="green.html"><time>2026.11</time><span class="tx">令和9年度の前期プレスクールグリーンのご案内を掲載しました。募集要項の配布は12月1日〜です</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
@@ -403,6 +428,7 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 </main>
 
 <footer>
+<span class="xm xm-tree2" aria-hidden="true"></span><span class="xm xm-snowman" aria-hidden="true"></span>
 <svg class="grass" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40V26c40-10 60-18 80-4 20-16 46-14 70 2 26-18 52-16 76 0 22-14 48-18 74-2 28-16 52-12 78 2 24-16 50-18 76 0 24-14 50-14 74 0 26-16 52-16 78 0 22-12 48-16 72 0 26-16 52-14 76 2 24-18 50-16 76-2 24-12 50-14 74 2 26-16 50-16 76 0 24-14 50-16 74 0 26-16 54-14 80 2 22-14 40-10 64-2V40z"/></svg>
 <div class="wrap fgrid">
 <div><div class="fbrand"><img src="images/0f056ef1c070.png" alt=""><div><small>学校法人わかば学園</small><b>わかば幼稚園</b></div></div>
@@ -513,6 +539,13 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
   }
   function loop(){ if(!document.hidden) fly(); setTimeout(loop,9000+Math.random()*12000); }
   setTimeout(function(){fly();loop();},3500);
+  // クリスマス装飾の雪（12月25日まで）
+  var xmas=document.documentElement.classList.contains('xmas');
+  if(xmas){
+    var s=document.querySelector('.xm-snow'),g=document.querySelector('.xm-globe span'),n=innerWidth<700?10:20,i,f,z,d;
+    for(i=0;i<n;i++){f=document.createElement('i');z=3+Math.random()*5;d=10+Math.random()*9;f.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.45+Math.random()*.45)+';--x:'+(Math.random()*90-45)+'px;animation-duration:'+d+'s;animation-delay:-'+Math.random()*d+'s';s.appendChild(f);}
+    for(i=0;i<12;i++){f=document.createElement('i');d=5+Math.random()*4;f.style.cssText='left:'+(6+i*7.6)+'%;animation-duration:'+d+'s;animation-delay:-'+Math.random()*d+'s';g.appendChild(f);}
+  }
 })();
 </script>
 

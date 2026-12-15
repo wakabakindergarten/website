@@ -2,14 +2,14 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>弁当・給食｜わかば学園｜わかば幼稚園｜千種区</title>
-<meta name="description" content="わかば幼稚園のお昼ごはんをご紹介します。月曜日はお弁当、火曜日から金曜日は園内の給食室で調理した給食です。園内で採れた野菜や果物をいただくこともあります。食物アレルギーへの対応についてもご案内します。">
+<meta name="description" content="わかば幼稚園のお昼ごはんをご紹介します。月曜日はお弁当、火曜日から金曜日は園内の給食室で調理した給食です。子どもたちが育てた野菜をいただくこともあります。食物アレルギーへの対応についてもご案内します。">
 <link rel="canonical" href="https://www.wakabakindergarten.com/kyushoku.html">
 <link rel="icon" type="image/png" href="images/0f056ef1c070.png">
 <link rel="apple-touch-icon" href="images/0f056ef1c070.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="わかば学園｜わかば幼稚園｜千種区">
 <meta property="og:title" content="弁当・給食｜わかば学園｜わかば幼稚園｜千種区">
-<meta property="og:description" content="わかば幼稚園のお昼ごはんをご紹介します。月曜日はお弁当、火曜日から金曜日は園内の給食室で調理した給食です。園内で採れた野菜や果物をいただくこともあります。食物アレルギーへの対応についてもご案内します。">
+<meta property="og:description" content="わかば幼稚園のお昼ごはんをご紹介します。月曜日はお弁当、火曜日から金曜日は園内の給食室で調理した給食です。子どもたちが育てた野菜をいただくこともあります。食物アレルギーへの対応についてもご案内します。">
 <meta property="og:url" content="https://www.wakabakindergarten.com/kyushoku.html">
 <meta property="og:image" content="https://www.wakabakindergarten.com/images/9251ef9e56dc.jpg">
 <meta property="og:image:alt" content="桜の咲く日の、わかば幼稚園の門">
@@ -68,14 +68,32 @@ a.back{display:inline-block;margin-bottom:20px;padding:9px 18px;border-radius:99
 /* harvest */
 .harvest{position:relative;overflow:hidden}
 .harvest>*{position:relative}
+.harvest>p{margin:0}
 .harvest .deco{position:absolute;right:-40px;top:-40px;width:200px;color:var(--mist);opacity:.7;transform:rotate(-18deg)}
 .basket{margin:18px 0 6px;background:#fbf4e8;border-radius:20px;padding:14px 14px 16px;box-shadow:inset 0 0 0 2px #ecdcc0}
 .basket small{display:block;font-size:13px;font-weight:900;color:#8a6a3a;margin:0 0 10px 4px}
-.crops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px 4px}
+.crops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:14px 4px}
 .crops li{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:13px;line-height:1.4;font-weight:700;color:var(--deep);word-break:keep-all}
 .crops li i{display:flex;width:62px;height:62px;border-radius:50%;background:var(--c);align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(30,77,43,.1)}
 .crops li svg{width:42px;height:42px}
 
+/* 年齢ごとの育て方 */
+.stage{margin:22px 0 0}
+.stage .st-lead{margin:0 0 10px;font-weight:700;color:var(--deep);font-size:16px;word-break:keep-all}
+.steps{display:grid;grid-template-columns:1fr auto 1.3fr;gap:10px;align-items:stretch}
+.step{background:#f7fbf2;border-radius:18px;padding:14px 16px}
+.step.big{background:#fff8e1;box-shadow:inset 0 0 0 2px #f3d67a}
+.step .ag{display:inline-block;font-size:13px;font-weight:900;border-radius:999px;padding:1px 12px;margin-bottom:6px;background:var(--mist);color:var(--deep)}
+.step.big .ag{background:var(--sprout);color:#3a2e00}
+.sec .step p{margin:0;font-size:14.5px;line-height:1.8}
+.step p b{color:var(--deep)}
+.steps .arr{display:flex;align-items:center;color:var(--leaf)}
+.steps .arr svg{width:26px;height:26px}
+.aim{width:fit-content;max-width:100%;margin:16px auto 0;background:#fff;border:2px dashed var(--line);border-radius:18px;padding:16px 30px 18px}
+.aim-t{display:block;width:fit-content;margin:0 auto 10px;font-size:13px;font-weight:900;color:#fff;background:var(--leaf);border-radius:999px;padding:1px 14px}
+.aim ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.aim li{position:relative;padding-left:1.5em;font-size:15px;font-weight:700;color:var(--deep);line-height:1.7}
+.aim li::before{content:"";position:absolute;left:.25em;top:.55em;width:.6em;height:.6em;border-radius:50% 0;background:var(--leaf);transform:rotate(-45deg)}
 /* photos：テープでとめた写真 */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;margin:30px 16px 8px}
 .pol{position:relative;margin:0;padding:10px 10px 12px;background:#fffdf8;border:1px solid #ece4d3;border-radius:4px;box-shadow:0 10px 22px rgba(30,77,43,.16),0 1px 3px rgba(0,0,0,.08);transform:rotate(-1.6deg)}
@@ -104,6 +122,10 @@ a.back{display:inline-block;margin-bottom:20px;padding:9px 18px;border-radius:99
  .top>div::before{display:none}
  .two{grid-template-columns:1fr}
  .duo{gap:18px;margin:28px 4px 6px}
+ .steps{grid-template-columns:1fr;gap:4px}
+ .aim{padding:14px 18px 16px}
+ .steps .arr{justify-content:center}
+ .steps .arr svg{transform:rotate(90deg)}
  .pol figcaption{font-size:14px}
 }
 @media(max-width:600px){
@@ -111,7 +133,7 @@ a.back{display:inline-block;margin-bottom:20px;padding:9px 18px;border-radius:99
  .two .sec{padding:22px 18px}
  .day b{font-size:19px}.day span{font-size:11.5px}
  .week{gap:6px}
- .crops{gap:12px 2px}
+ .crops{grid-template-columns:repeat(3,1fr);gap:12px 2px}
  .crops li{font-size:11px;letter-spacing:-.02em}
  .crops li i{width:48px;height:48px}
  .crops li svg{width:32px;height:32px}
@@ -131,7 +153,7 @@ h3.hand,h4.hand{font-weight:700!important}
 <h1 class="hand">弁当・給食</h1>
 <p>月曜日はお弁当、<wbr>火曜日から金曜日は<wbr>園内調理の給食です</p>
 </div>
-<figure class="ph"><img src="images/2919069b4b98.jpg" alt="園で採れたさつまいもを、大きな口でほおばる子どもたち" width="900" height="1200"></figure>
+<figure class="ph"><img src="images/2919069b4b98.jpg" alt="自分たちで育てたさつまいもを、大きな口でほおばる子どもたち" width="900" height="1200"></figure>
 </header>
 
 <section class="sec" aria-labelledby="h-week">
@@ -161,10 +183,10 @@ h3.hand,h4.hand{font-weight:700!important}
 
 <section class="sec harvest" aria-labelledby="h-harvest">
 <span class="deco"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span>
-<h2 class="sh hand" id="h-harvest"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg>園で採れた野菜や果物も、<wbr>いただきます</h2>
-<p>園内では、季節ごとにいろいろな野菜や果物が採れます。採れたものは料理して、お弁当の時間に、みんなでいただきます。</p>
-<p>自分たちの園で採れた野菜や果物の味は、また格別です。</p>
-<div class="basket"><small>たとえば、こんなものが採れます</small>
+<h2 class="sh hand" id="h-harvest"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg><span>自分たちで<wbr>育てた<wbr>野菜も、<wbr>いただきます</span></h2>
+<p>園内では、子どもたちが自分で種まきをしたり、水やりをしたりして、季節ごとにいろいろな野菜を育てています。収穫したものは調理してもらい、お弁当の時間に、みんなでいただきます。</p>
+<p>自分たちで育てた野菜の味は、また格別です。</p>
+<div class="basket"><small>たとえば、こんなものを育てています</small>
 <ul class="crops">
 <li><i style="--c:#f6ead6"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 27c-1-8 6-14 15-14s16 4 15 12-6 12-15 12S10 34 9 27z" fill="#d8b47a"/><circle cx="18" cy="23" r="1.2" fill="#8a6a3a" stroke="none"/><circle cx="29" cy="21" r="1.2" fill="#8a6a3a" stroke="none"/><circle cx="25" cy="31" r="1.2" fill="#8a6a3a" stroke="none"/><circle cx="33" cy="29" r="1.2" fill="#8a6a3a" stroke="none"/></svg></i>じゃがいも</li>
 <li><i style="--c:#f6e1ee"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33c4-10 16-20 28-20 5 0 6 4 3 8-6 9-17 15-26 15-4 0-6-1-5-3z" fill="#a8457e"/><path d="M38 14l5-4M6 36l-3 2" fill="none"/><path d="M17 27q3-2 5 0M26 21q3-2 5 0" fill="none" stroke="#e0a6c6"/></svg></i>さつまいも</li>
@@ -172,18 +194,26 @@ h3.hand,h4.hand{font-weight:700!important}
 <li><i style="--c:#fbe2dc"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="29" r="10" fill="#e8503a"/><circle cx="32" cy="25" r="9" fill="#ef6a4a"/><path d="M13 20q4 3 8 0M17 17v4M28 16q4 3 8 0M32 13v4" fill="none" stroke="#3f8f3a" stroke-width="2.2"/></svg></i>ミニトマト</li>
 <li><i style="--c:#fdf0d2"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18c-3 4-3 14 1 19 3 4 7 4 9 1 2 3 6 3 9-1 4-5 4-15 1-19-3-3-7-2-10 0-3-2-7-3-10 0z" fill="#f2a62e"/><path d="M24 18v-6c0-2 2-4 4-4" fill="none" stroke="#3f8f3a" stroke-width="3"/></svg></i>パプリカ</li>
 <li><i style="--c:#e6f4d4"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 33c2-6 8-8 12-10s7-8 13-10c5-1 9 2 8 6-1 5-6 7-10 10s-8 9-14 10c-5 1-10-1-9-6z" fill="#8cc45a"/><circle cx="16" cy="30" r="3.6" fill="#b4dc82"/><circle cx="24" cy="24" r="3.6" fill="#b4dc82"/><circle cx="32" cy="17" r="3.6" fill="#b4dc82"/></svg></i>枝豆</li>
-<li><i style="--c:#eef5d2"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="29" r="13" fill="#c5d94a"/><path d="M22 16q-4 6 0 26" fill="none" stroke="#9fb32c"/><path d="M23 16c2-5 7-8 13-7-1 6-6 9-13 7z" fill="#5aa843"/><circle cx="28" cy="25" r="2.5" fill="#f2a59a" stroke="none" opacity=".7"/></svg></i>梅</li>
-<li><i style="--c:#fff2cc"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="29" r="14" fill="#f6c431"/><path d="M23 15v-3" fill="none"/><path d="M24 14c2-5 7-7 13-6-1 6-6 8-13 6z" fill="#4c9a38"/><circle cx="17" cy="26" r=".9" fill="#d99a12" stroke="none"/><circle cx="27" cy="23" r=".9" fill="#d99a12" stroke="none"/><circle cx="29" cy="33" r=".9" fill="#d99a12" stroke="none"/><circle cx="20" cy="35" r=".9" fill="#d99a12" stroke="none"/></svg></i>夏みかん</li>
-<li><i style="--c:#fde6cf"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="29" rx="15" ry="12" fill="#f08a24"/><path d="M15 18l9 4 9-4-3 6H18z" fill="#4c9a38"/><path d="M24 18v-4" fill="none"/></svg></i>柿</li>
-<li><i style="--c:#fbdcdc"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#3a4a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="29" r="14" fill="#c8303a"/><path d="M19 16l1-6 2 3 2-4 2 4 2-3 1 6z" fill="#c8303a"/><path d="M17 26q3-3 6 0" fill="none" stroke="#f08a8a"/></svg></i>ざくろ</li>
 </ul></div>
+<div class="stage">
+<p class="st-lead">野菜を育てる前には、<wbr>クラスで<wbr>その野菜に<wbr>関する話を<wbr>先生から<wbr>聞いたり、<wbr>絵本を<wbr>読んだりします。</p>
+<div class="steps">
+<div class="step"><span class="ag">年少・年中</span><p>クラスの前にあるテラスに並べたプランターで野菜を育てます。おとうばんの子どもが責任を持って水やりを行います。</p></div>
+<span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+<div class="step big"><span class="ag">年長</span><p>視野も広がる年長になると、園庭の畑で<b>じゃがいもやさつまいも</b>を育てます。収穫のときは、手やスコップを使って自分たちで掘り出します。</p></div>
+</div>
+<div class="aim"><span class="aim-t">野菜づくりを通して</span>
+<ul>
+<li>身近な自然に関心を持ち、親しむ</li>
+<li>自然環境の変化に気づく</li>
+<li>自然をいたわることの大切さを学ぶ</li>
+<li>命に対する責任感を持つ</li>
+<li>最後までやり遂げることの大切さを学ぶ</li>
+</ul></div>
+</div>
 <div class="duo">
 <figure class="pol"><img src="images/946b0cc98755.jpg" alt="自分で採ったじゃがいもをフォークに刺して、口に運ぶ男の子" width="720" height="960" loading="lazy"><figcaption class="hand">自分で採った<wbr>じゃがいも、<wbr>いただきます！</figcaption></figure>
-<figure class="pol t-pk"><img src="images/e4ff24526ca8.jpg" alt="園で採れた野菜をのせたピザトーストを食べる男の子" width="720" height="960" loading="lazy"><figcaption class="hand">園の野菜を<wbr>のせて、<wbr>ピザトーストに</figcaption></figure>
-</div>
-<div class="duo low">
-<figure class="pol t-gr"><img src="images/c25bcdee04ee.jpg" alt="園で採れた野菜の入ったみそしるを飲む男の子たち" width="720" height="960" loading="lazy"><figcaption class="hand">園の野菜が<wbr>入った、<wbr>あったかい<wbr>みそしる</figcaption></figure>
-<figure class="pol t-bl"><img src="images/6a53ddfe1b74.jpg" alt="ざくろの実をひと粒ずつ取り出す子どもたち" width="720" height="960" loading="lazy"><figcaption class="hand">ざくろの実を、<wbr>ひと粒ずつ<wbr>取り出して</figcaption></figure>
+<figure class="pol t-pk"><img src="images/e4ff24526ca8.jpg" alt="自分たちで育てた野菜をのせたピザトーストを食べる男の子" width="720" height="960" loading="lazy"><figcaption class="hand">育てた野菜を<wbr>のせて、<wbr>ピザトーストに</figcaption></figure>
 </div>
 </section>
 
