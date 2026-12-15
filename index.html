@@ -314,27 +314,35 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 
 /* ===== クリスマス装飾 ここから（12月25日を過ぎると自動で消えます） ===== */
 .xm{display:none}
-.xmas .xm{display:block;position:absolute;pointer-events:none;background:center/contain no-repeat}
-.xmas .xm-snow{inset:0;z-index:1;overflow:hidden;background:none}
-.xm-snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:xmFall linear infinite}
-@keyframes xmFall{to{transform:translate3d(var(--x,20px),720px,0)}}
-#news .wrap{position:relative}
-.xmas .xm-globe{right:64px;bottom:calc(100% - 8px);width:160px;aspect-ratio:618/759;background-image:url(images/08b46a3ba827.webp)}
-.xm-globe span{position:absolute;left:3%;top:2%;width:94%;height:66%;border-radius:50% 50% 0 0/62% 62% 0 0;overflow:hidden}
-.xm-globe i{position:absolute;top:-4px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(80,130,120,.45);animation:xmGlobe 6s linear infinite}
-@keyframes xmGlobe{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(7px,124px)}}
-.xmas .xm-snowman{right:max(24px,calc(50% - 480px));top:-92px;width:60px;aspect-ratio:258/327;background-image:url(images/40170396b4f3.webp)}
-.xmas .xm-tree2{right:max(92px,calc(50% - 410px));top:-94px;width:52px;aspect-ratio:234/357;background-image:url(images/ab05d36a3228.webp)}
-@media(max-width:700px){
- .xmas .hero{padding-bottom:156px}
- .xmas .xm-globe{right:30px;width:90px}
- .xm-globe i{width:3px;height:3px;animation-name:xmGlobeS}
- .xmas .xm-snowman{top:-82px;width:50px}
- .xmas .xm-tree2{top:-84px;width:45px;right:84px}
-}
-@media(min-width:701px) and (max-width:1000px){.xmas .xm-globe{width:146px;right:44px}}
-@keyframes xmGlobeS{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(4px,68px)}}
-@media(prefers-reduced-motion:reduce){.xmas .xm-snow,.xm-globe i{display:none}}
+.xmas .xm{display:flex;position:absolute;pointer-events:none}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(140,170,190,.35),0 1px 3px rgba(50,80,100,.25);animation:xmFall linear infinite}
+@keyframes xmFall{to{transform:translate3d(var(--x,20px),calc(100vh + 30px),0)}}
+/* 雪の日は、スズメとツバメもひと休み */
+#news .wrap,.xm-rest{position:relative}
+.xm-perch{align-items:flex-end;gap:1px}
+.xm-perch .sp,.xm-perch .sw{display:block;height:auto;overflow:visible;transform-origin:50% 100%;animation:xmBreath 3.6s ease-in-out infinite}
+.xb{position:relative;display:block}
+.xb .fl{display:none;position:absolute;left:50%;bottom:24%;translate:-50% 0}
+.xb .fl svg{display:block;width:100%;height:auto;overflow:visible}
+.xb .fsp{width:60px}.xb .fsw{width:70px}
+.xb.flying>svg,.xb.flying .xm-zz{visibility:hidden}
+.xb.flying .fl{display:block}
+.xb.away .fl{transform:scaleX(-1)}
+.xb .fl .wing{animation:flapP .16s ease-in-out infinite alternate}
+.xb .fsw .wing{animation:flapS .3s ease-in-out infinite alternate}
+.xm-perch .sp{width:66px;margin-bottom:-2px}
+.xm-perch .sw{width:46px;margin-bottom:-10px;animation-delay:-1.2s}
+@keyframes xmBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.965)}}
+.xmas .xm-p1{right:72px;bottom:100%}
+.xmas .xm-p2{right:52px;top:0;translate:0 -100%}
+.xm-zz{position:absolute;right:-10px;top:-16px;width:34px;height:34px;font:400 19px/1 "Yomogi","Zen Maru Gothic",cursive;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.xm-p2 .xm-zz{color:var(--leaf);text-shadow:none}
+.xm-zz b{position:absolute;left:0;bottom:0;font-weight:400;opacity:0;animation:xmZz 3.6s ease-out infinite}
+.xm-zz b+b{animation-delay:1.2s;font-size:15px}.xm-zz b+b+b{animation-delay:2.4s;font-size:12px}
+@keyframes xmZz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(16px,-22px)}}
+@media(max-width:700px){.xmas .xm-p1{right:26px}.xmas .xm-p2{right:20px}.xm-perch .sp{width:50px}.xm-perch .sw{width:35px;margin-bottom:-8px}.xb .fsp{width:48px}.xb .fsw{width:56px}}
+@media(prefers-reduced-motion:reduce){.xm-perch svg,.xm-zz b{animation:none}.xm-zz b{opacity:.8}.xm-zz b+b{transform:translate(8px,-10px)}.xm-zz b+b+b{transform:translate(16px,-20px)}}
 /* ===== クリスマス装飾 ここまで ===== */
 </style>
 <script>/* クリスマス装飾：日本時間の2026年12月25日まで表示 */if(Date.now()<Date.UTC(2026,11,25,15))document.documentElement.classList.add('xmas')</script>
@@ -347,14 +355,14 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="slides" aria-hidden="true"><div class="slide" style="background-image:url(images/6f920512cd45.jpg);background-position:center 30%;animation-delay:0s"></div><div class="slide" style="background-image:url(images/ea5d7bb4a2fd.jpg);background-position:center;animation-delay:6s"></div><div class="slide slide-trike" style="background-image:url(images/afb99399111b.jpg);animation-delay:12s"></div><div class="slide" style="background-image:url(images/ce2b03d5544d.jpg);background-position:center 40%;animation-delay:18s"></div><div class="slide" style="background-image:url(images/d6c94189bfc5.jpg);background-position:center 72%;animation-delay:24s"></div></div><div class="shade"></div><span class="xm xm-snow" aria-hidden="true"></span><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 38C180 8 360 6 540 26s360 40 540 22 270-36 360-30V70H0z"/></svg><div class="wrap hero-in">
+<div class="hero"><div class="slides" aria-hidden="true"><div class="slide" style="background-image:url(images/6f920512cd45.jpg);background-position:center 30%;animation-delay:0s"></div><div class="slide" style="background-image:url(images/ea5d7bb4a2fd.jpg);background-position:center;animation-delay:6s"></div><div class="slide slide-trike" style="background-image:url(images/afb99399111b.jpg);animation-delay:12s"></div><div class="slide" style="background-image:url(images/ce2b03d5544d.jpg);background-position:center 40%;animation-delay:18s"></div><div class="slide" style="background-image:url(images/d6c94189bfc5.jpg);background-position:center 72%;animation-delay:24s"></div></div><div class="shade"></div><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 38C180 8 360 6 540 26s360 40 540 22 270-36 360-30V70H0z"/></svg><div class="wrap hero-in">
 <h1 class="catch"><span class="row1"><span class="lf lfl"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span><span class="l1">出会いを</span></span><span class="l2">大切にする<wbr>保育</span><span class="lf lfr"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span></h1>
 <p>社会に出てからも伸びていく「生きる力」を持った子どもを育てる、千種区の幼稚園です。昭和28年の創立から、子どものことを<span style="white-space:nowrap">一番に</span>考える保育を続けています。</p>
 </div>
 </div>
 
 
-<section id="news"><div class="wrap"><span class="xm xm-globe" aria-hidden="true"><span></span></span><div class="news">
+<section id="news"><div class="wrap"><span class="xm xm-perch xm-p1" aria-hidden="true"><svg class="sp" viewBox="0 0 60 52"><path d="M17 34 L4 46 L8 47.5 L11 45.5 L20 38 Z" fill="#6e4628"/><ellipse cx="30" cy="32" rx="17" ry="15" fill="#a8794e"/><ellipse cx="33" cy="38.5" rx="12" ry="8" fill="#efe3cc"/><path d="M13 30 C15 20 30 19 36 28 C32 39 19 40 13 30 Z" fill="#7d5130"/><path d="M18 26.5 L21 30 M22.5 24.5 L25.5 28 M27.5 24 L30 27.5" stroke="#4f3219" stroke-width="1.5" stroke-linecap="round"/><circle cx="41" cy="19" r="9.5" fill="#8a4b26"/><path d="M33 22.5 C35 28 46 29 49.5 23.5 C45 21.5 37 21 33 22.5 Z" fill="#fbf6ec"/><ellipse cx="40.5" cy="24.8" rx="1.7" ry="1.2" fill="#6b4a35" opacity=".75"/><path d="M47.5 22.5 C49.5 23 50.5 24.5 49.6 26.6 C48 26.4 46.8 25 47.5 22.5 Z" fill="#2b2018"/><path d="M49.5 17.3 L55.5 19.6 L49.8 21.8 Z" fill="#3a2a1e"/><path d="M43.4 17 Q45.6 19.2 47.8 17" stroke="#1d1410" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="44.5" cy="21.5" rx="1.6" ry="1" fill="#f4a6a0" opacity=".7"/><path d="M27 46 V50.5 M34 46 V50.5 M25 50.5 H29.5 M32 50.5 H36.5" stroke="#c9873f" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="sw" viewBox="0 0 50 64"><path d="M19 40 L8 62 L15.5 50 L14.5 63 L25 44 Z" fill="#1f2d55"/><ellipse cx="26" cy="34" rx="11" ry="15" fill="#24345e"/><ellipse cx="29" cy="38.5" rx="7.5" ry="10.5" fill="#fdfaf3"/><path d="M17.5 23 C12 33 12 46 16 57 C22 49 26 37 25.5 25 Z" fill="#1b2849"/><circle cx="30" cy="17" r="9" fill="#24345e"/><ellipse cx="34" cy="22.5" rx="5" ry="4.2" fill="#d9482f"/><path d="M38.5 15.8 L44 17.6 L38.5 19.6 Z" fill="#2a2a2a"/><path d="M31 15 Q33.2 17.2 35.4 15" stroke="#c9d3ea" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M24 48 V52.5 M30 48 V52.5 M22.5 52.5 H26 M28.5 52.5 H32" stroke="#3a2a1e" stroke-width="1.5" stroke-linecap="round"/></svg><span style="position:relative;display:block"><svg class="sp" style="animation-delay:-2.3s" viewBox="0 0 60 52"><path d="M17 34 L4 46 L8 47.5 L11 45.5 L20 38 Z" fill="#6e4628"/><ellipse cx="30" cy="32" rx="17" ry="15" fill="#a8794e"/><ellipse cx="33" cy="38.5" rx="12" ry="8" fill="#efe3cc"/><path d="M13 30 C15 20 30 19 36 28 C32 39 19 40 13 30 Z" fill="#7d5130"/><path d="M18 26.5 L21 30 M22.5 24.5 L25.5 28 M27.5 24 L30 27.5" stroke="#4f3219" stroke-width="1.5" stroke-linecap="round"/><circle cx="41" cy="19" r="9.5" fill="#8a4b26"/><path d="M33 22.5 C35 28 46 29 49.5 23.5 C45 21.5 37 21 33 22.5 Z" fill="#fbf6ec"/><ellipse cx="40.5" cy="24.8" rx="1.7" ry="1.2" fill="#6b4a35" opacity=".75"/><path d="M47.5 22.5 C49.5 23 50.5 24.5 49.6 26.6 C48 26.4 46.8 25 47.5 22.5 Z" fill="#2b2018"/><path d="M49.5 17.3 L55.5 19.6 L49.8 21.8 Z" fill="#3a2a1e"/><path d="M43.4 17 Q45.6 19.2 47.8 17" stroke="#1d1410" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="44.5" cy="21.5" rx="1.6" ry="1" fill="#f4a6a0" opacity=".7"/><path d="M27 46 V50.5 M34 46 V50.5 M25 50.5 H29.5 M32 50.5 H36.5" stroke="#c9873f" stroke-width="1.6" stroke-linecap="round"/></svg><span class="xm-zz"><b>z</b><b>z</b><b>z</b></span></span></span><div class="news">
 <div class="news-h"><h2 class="hand">お知らせ<small>NEWS</small></h2><p>説明会・体験会や、各ページの更新をお知らせします。</p><a class="news-all" href="news.html">お知らせ一覧<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><span class="deco"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span></div>
 <ul>
 <li><a href="green.html"><time>2026.11</time><span class="tx">令和9年度の前期プレスクールグリーンのご案内を掲載しました。募集要項の配布は12月1日〜です</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
@@ -394,7 +402,7 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 <div><span class="no hand">04</span><h3 class="hand">実績と歴史</h3><p>昭和28年の創立以来、子どものことを一番に考える保育を続けてきました。親子二代で卒園された方も多くいらっしゃいます。</p><a class="more" href="jisseki.html">詳しく見る<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div></article>
 </div></div></section>
 
-<section style="padding-top:12px"><div class="wrap"><div class="visit">
+<section style="padding-top:12px"><div class="wrap xm-rest"><span class="xm xm-perch xm-p2" aria-hidden="true"><span style="position:relative;display:block"><svg class="sp" viewBox="0 0 60 52"><path d="M17 34 L4 46 L8 47.5 L11 45.5 L20 38 Z" fill="#6e4628"/><ellipse cx="30" cy="32" rx="17" ry="15" fill="#a8794e"/><ellipse cx="33" cy="38.5" rx="12" ry="8" fill="#efe3cc"/><path d="M13 30 C15 20 30 19 36 28 C32 39 19 40 13 30 Z" fill="#7d5130"/><path d="M18 26.5 L21 30 M22.5 24.5 L25.5 28 M27.5 24 L30 27.5" stroke="#4f3219" stroke-width="1.5" stroke-linecap="round"/><circle cx="41" cy="19" r="9.5" fill="#8a4b26"/><path d="M33 22.5 C35 28 46 29 49.5 23.5 C45 21.5 37 21 33 22.5 Z" fill="#fbf6ec"/><ellipse cx="40.5" cy="24.8" rx="1.7" ry="1.2" fill="#6b4a35" opacity=".75"/><path d="M47.5 22.5 C49.5 23 50.5 24.5 49.6 26.6 C48 26.4 46.8 25 47.5 22.5 Z" fill="#2b2018"/><path d="M49.5 17.3 L55.5 19.6 L49.8 21.8 Z" fill="#3a2a1e"/><path d="M43.4 17 Q45.6 19.2 47.8 17" stroke="#1d1410" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="44.5" cy="21.5" rx="1.6" ry="1" fill="#f4a6a0" opacity=".7"/><path d="M27 46 V50.5 M34 46 V50.5 M25 50.5 H29.5 M32 50.5 H36.5" stroke="#c9873f" stroke-width="1.6" stroke-linecap="round"/></svg><span class="xm-zz"><b>z</b><b>z</b><b>z</b></span></span></span><div class="visit">
 <span class="deco"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 38V20" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 22C30 10 20 4 6 6c2 12 12 18 26 16z" fill="currentColor"/><path d="M32 18C34 8 44 2 58 4c-2 11-12 17-26 14z" fill="currentColor" opacity=".8"/></svg></span>
 <div><h2 class="hand">まずは、<wbr>園を見に<wbr>きてください</h2><p>転入園をご希望の方は、受け入れ状況をお電話でお問い合わせください。見学は随時受け付けています。</p></div>
 <div class="call"><span>お電話でのお問い合わせ</span><a href="tel:0527823651"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>052-782-3651</a><small>受付時間　平日 9:00〜15:00</small></div>
@@ -428,7 +436,6 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 </main>
 
 <footer>
-<span class="xm xm-tree2" aria-hidden="true"></span><span class="xm xm-snowman" aria-hidden="true"></span>
 <svg class="grass" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40V26c40-10 60-18 80-4 20-16 46-14 70 2 26-18 52-16 76 0 22-14 48-18 74-2 28-16 52-12 78 2 24-16 50-18 76 0 24-14 50-14 74 0 26-16 52-16 78 0 22-12 48-16 72 0 26-16 52-14 76 2 24-18 50-16 76-2 24-12 50-14 74 2 26-16 50-16 76 0 24-14 50-16 74 0 26-16 54-14 80 2 22-14 40-10 64-2V40z"/></svg>
 <div class="wrap fgrid">
 <div><div class="fbrand"><img src="images/0f056ef1c070.png" alt=""><div><small>学校法人わかば学園</small><b>わかば幼稚園</b></div></div>
@@ -473,6 +480,7 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 </nav>
 
 <div id="sky" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
 <script>
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -537,15 +545,37 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
       })(i);
     }
   }
-  function loop(){ if(!document.hidden) fly(); setTimeout(loop,9000+Math.random()*12000); }
-  setTimeout(function(){fly();loop();},3500);
-  // クリスマス装飾の雪（12月25日まで）
+  // クリスマス装飾の間（12月25日まで）は、鳥は飛ばずにひと休みし、ページ全体に雪が降る
   var xmas=document.documentElement.classList.contains('xmas');
-  if(xmas){
-    var s=document.querySelector('.xm-snow'),g=document.querySelector('.xm-globe span'),n=innerWidth<700?10:20,i,f,z,d;
-    for(i=0;i<n;i++){f=document.createElement('i');z=3+Math.random()*5;d=10+Math.random()*9;f.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.45+Math.random()*.45)+';--x:'+(Math.random()*90-45)+'px;animation-duration:'+d+'s;animation-delay:-'+Math.random()*d+'s';s.appendChild(f);}
-    for(i=0;i<12;i++){f=document.createElement('i');d=5+Math.random()*4;f.style.cssText='left:'+(6+i*7.6)+'%;animation-duration:'+d+'s;animation-delay:-'+Math.random()*d+'s';g.appendChild(f);}
+  function loop(){ if(!document.hidden) fly(); setTimeout(loop,9000+Math.random()*12000); }
+  if(!xmas){ setTimeout(function(){fly();loop();},3500); return; }
+  // 止まり木の鳥：飛んできて、ひと休みして、また飛んでいく
+  function perch(u,delay){
+    setTimeout(function(){
+      if(document.hidden){perch(u,3000);return;}
+      u.getAnimations().forEach(function(a){a.cancel()});
+      u.classList.add('flying');u.style.opacity='';
+      var dx=-(170+Math.random()*150),dy=-(90+Math.random()*90),k=[],t,p,e;
+      for(t=0;t<=16;t++){p=t/16;e=1-Math.pow(1-p,2.2);k.push({transform:'translate('+dx*(1-e)+'px,'+(dy*(1-e)+Math.sin(p*Math.PI*3)*7*(1-p))+'px)',opacity:Math.min(1,p*4)});}
+      u.animate(k,{duration:2400}).onfinish=function(){
+        u.classList.remove('flying');
+        setTimeout(function(){
+          u.classList.add('flying','away');
+          var ax=-(190+Math.random()*170),ay=-(120+Math.random()*90),k2=[];
+          for(t=0;t<=16;t++){p=t/16;e=Math.pow(p,1.7);k2.push({transform:'translate('+ax*e+'px,'+(ay*e-Math.sin(p*Math.PI*3)*6*p)+'px)',opacity:Math.min(1,(1-p)*4)});}
+          u.animate(k2,{duration:2200,fill:'forwards'}).onfinish=function(){u.classList.remove('flying','away');u.style.opacity=0;perch(u,3000+Math.random()*6000);};
+        },7000+Math.random()*8000);
+      };
+    },delay);
   }
+  [].forEach.call(document.querySelectorAll('.xm-perch > *'),function(u,i){
+    if(u.tagName.toLowerCase()==='svg'){var w=document.createElement('span');u.parentNode.insertBefore(w,u);w.appendChild(u);u=w;}
+    u.classList.add('xb');var isSw=!!u.querySelector('svg.sw'),f=document.createElement('span');
+    f.className='fl '+(isSw?'fsw':'fsp');f.innerHTML=isSw?swallow():sparrow();u.appendChild(f);
+    u.style.opacity=0;perch(u,500+i*900+Math.random()*1500);
+  });
+  var s=document.getElementById('snow'),n=innerWidth<700?24:44,i,f,z,d;
+  for(i=0;i<n;i++){f=document.createElement('i');z=3+Math.random()*4.5;d=12+Math.random()*12;f.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.55+Math.random()*.4)+';--x:'+(Math.random()*120-60)+'px;animation-duration:'+d+'s;animation-delay:-'+Math.random()*d+'s';s.appendChild(f);}
 })();
 </script>
 
