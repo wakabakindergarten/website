@@ -13,3 +13,9 @@ window.WAKABA_OYAKO=[
  ["2027-02-19", "親子ひろば"],
  ["2027-02-26", "親子ひろば"]
 ];
+
+/* 開催日の1週間前から前日までの予定を返す（トップのお知らせ・お知らせ一覧で使います。当日になると出なくなります） */
+window.wakabaOyakoSoon=function(){var L=window.WAKABA_OYAKO||[],D=864e5,j=new Date(Date.now()+324e5),t0=Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()),W='日月火水木金土',r=[];
+L.forEach(function(e){var p=e[0].split('-'),t=Date.UTC(+p[0],p[1]-1,+p[2]),n=(t-t0)/D;if(n<1||n>7)return;
+r.push({y:j.getUTCFullYear(),m:j.getUTCMonth()+1,text:(+p[1])+'月'+(+p[2])+'日（'+W.charAt(new Date(t).getUTCDay())+'）10:00〜11:00に'+e[1]+'を行います（'+(e[1]==='親子ひろば'?'要予約':'予約不要')+'）'});});
+return r;};

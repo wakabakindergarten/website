@@ -370,20 +370,27 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 <ul>
 <li><a href="green.html"><time>2026.11</time><span class="tx">令和9年度の前期プレスクールグリーンのご案内を掲載しました。募集要項の配布は12月1日〜です</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 <li><a href="news.html"><time>2026.11</time><span class="tx">ホームページを新しくしました</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
-<li><a href="news.html"><time>2026.10</time><span class="tx">運動会を10月28日（水）に行います。未就園児プログラムは10時頃の予定で、0歳からどなたでも親子で参加できます（雨天時は29日・30日に順延）</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
+<li><a href="gyoji.html"><time>2026.10</time><span class="tx">運動会を10月28日（水）に行います。未就園児プログラムは10時頃の予定で、0歳からどなたでも親子で参加できます（雨天時は29日・30日に順延）</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 <li><a href="green.html"><time>2026.10</time><span class="tx">プレスクールグリーンの後期募集受付中です</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
-<li><a href="nyuen.html"><time>2026.9</time><span class="tx">9月15日（火）9:30から入園説明会、9月18日（金）に幼稚園体験会を行います</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
+<li><a href="nyuen.html"><time>2026.9</time><span class="tx">9月15日（火）9:30から入園説明会を行います</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
+<li><a href="news.html"><time>2026.9</time><span class="tx">9月18日（金）に幼稚園体験会を行います</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 <li><a href="green.html"><time>2026.6</time><span class="tx">7月よりプレスクールグリーンの週3回コースが始まります</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 <li><a href="oyako.html"><time>2026.5</time><span class="tx">5月11日（月）の親子ひろばでは園説明会も行う予定です</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
-<li><a href="azukari.html"><time>2026.4</time><span class="tx">預かり保育の時間が17時までとなりました。園庭開放を始めます</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>
 </ul></div></div></section>
 <script src="oyako-events.js"></script>
-<script>/* 親子ひろば・園庭開放の1週間前から前日まで、お知らせの先頭にNewマーク付きで表示（当日になると消える） */
-(function(){var L=window.WAKABA_OYAKO,ul=document.querySelector('#news ul');if(!L||!ul)return;
-var D=864e5,j=new Date(Date.now()+324e5),t0=Date.UTC(j.getUTCFullYear(),j.getUTCMonth(),j.getUTCDate()),W='日月火水木金土',h='';
-L.forEach(function(e){var p=e[0].split('-'),t=Date.UTC(+p[0],p[1]-1,+p[2]),n=(t-t0)/D;if(n<1||n>7)return;
-h+='<li><a href="oyako.html"><time>'+j.getUTCFullYear()+'.'+(j.getUTCMonth()+1)+'</time><span class="tx"><span class="new">New</span>'+(+p[1])+'月'+(+p[2])+'日（'+W.charAt(new Date(t).getUTCDay())+'）10:00〜11:00に'+e[1]+'を行います（'+(e[1]==='親子ひろば'?'要予約':'予約不要')+'）</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a></li>';});
-if(h)ul.insertAdjacentHTML('afterbegin',h);})();
+<script>/* お知らせはお知らせ一覧（news.html）から新しい順に自動で表示します。
+   親子ひろば・園庭開放は1週間前から前日まで、先頭にNewマーク付きで表示（当日になると消える） */
+(function(){var ul=document.querySelector('#news ul');if(!ul)return;var N=8,GO=ul.querySelector('.go').outerHTML;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function li(href,tm,tx,nw){return '<li><a href="'+esc(href)+'"><time>'+tm+'</time><span class="tx">'+(nw?'<span class="new">New</span>':'')+esc(tx)+'</span>'+GO+'</a></li>'}
+function soon(){return (window.wakabaOyakoSoon?wakabaOyakoSoon():[]).map(function(e){return li('oyako.html',e.y+'.'+e.m,e.text,1)}).join('')}
+var s0=soon();if(s0)ul.insertAdjacentHTML('afterbegin',s0);
+if(!window.fetch||!window.DOMParser)return;
+fetch('news.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+var d=new DOMParser().parseFromString(t,'text/html'),h='';
+[].slice.call(d.querySelectorAll('.mon .it'),0,N).forEach(function(it){var m=(it.closest('.mon').getAttribute('aria-label')||'').match(/(\d+)年(\d+)月/),g=it.querySelector('a.go'),p=it.querySelector('p');
+var tx=it.getAttribute('data-top')||(p?p.textContent.trim():'');if(!m||!tx)return;h+=li(g?g.getAttribute('href'):'news.html',m[1]+'.'+(+m[2]),tx)});
+if(h)ul.innerHTML=soon()+h;}).catch(function(){});})();
 </script>
 
 <section id="guide"><div class="wrap">
