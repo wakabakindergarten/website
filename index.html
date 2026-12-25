@@ -286,13 +286,7 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 @media(max-width:600px){.hero h1.catch{position:relative}.catch .l2{margin-left:.3em}.catch .lfr{position:absolute;right:4px;top:0;width:44px}.catch .lfl{width:34px}}
 @media(prefers-reduced-motion:reduce){.catch,.hero-in>p{animation:none}.catch .l2::after{animation:none;clip-path:none}.catch .lf{animation:none;opacity:1}}
 #sky{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
-.bird{position:absolute;left:0;top:0;width:var(--w,36px);will-change:transform}
-.bird svg{display:block;width:100%;height:auto;overflow:visible}
-.bird .wing{transform-origin:46% 52%;animation:flap var(--f,.32s) ease-in-out infinite alternate}
-@keyframes flap{from{transform:rotate(-28deg) scaleY(1)}to{transform:rotate(22deg) scaleY(.55)}}
-.bird.sw .wing{animation-name:flapS}
 @keyframes flapS{from{transform:rotate(-18deg) scaleY(1)}to{transform:rotate(26deg) scaleY(.45)}}
-.bird.sp .wing{animation-name:flapP}
 @keyframes flapP{from{transform:rotate(-34deg)}to{transform:rotate(18deg) scaleY(.6)}}
 @media(prefers-reduced-motion:reduce){#sky{display:none}}
 .ig{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffffff 0%,#f4fbec 60%,#e6f4d6 100%);border:2px solid var(--line);border-radius:30px;padding:34px 36px;display:grid;grid-template-columns:1.15fr 1fr auto;gap:30px;align-items:center}
@@ -312,13 +306,12 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 @media(max-width:980px){.ig{grid-template-columns:1fr 1fr}.ig-text{grid-column:1/-1}.ig-qr{justify-self:center}}
 @media(max-width:600px){.ig{grid-template-columns:1fr;padding:24px 20px}.ig-qr{display:none}.ig-feed{transform:none}.ig-btn{width:100%;justify-content:center}}
 
-/* ===== クリスマス装飾 ここから（12月25日を過ぎると自動で消えます） ===== */
-.xm{display:none}
-.tori .xm{display:flex;position:absolute;pointer-events:none}
+/* ===== スズメとツバメ（一年中）・クリスマスの雪（12月25日を過ぎると自動で消えます） ここから ===== */
+.xm{display:flex;position:absolute;pointer-events:none}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
 #snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(140,170,190,.35),0 1px 3px rgba(50,80,100,.25);animation:xmFall linear infinite}
 @keyframes xmFall{to{transform:translate3d(var(--x,20px),calc(100vh + 30px),0)}}
-/* 雪の日は、スズメとツバメもひと休み */
+/* スズメとツバメのひと休み */
 #news .wrap,.xm-rest{position:relative}
 .xm-perch{align-items:flex-end;gap:1px}
 .xm-perch .sp,.xm-perch .sw{display:block;height:auto;overflow:visible;transform-origin:50% 100%;animation:xmBreath 3.6s ease-in-out infinite}
@@ -335,18 +328,18 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 .xm-perch .sp{width:66px;margin-bottom:-2px}
 .xm-perch .sw{width:46px;margin-bottom:-10px;animation-delay:-1.2s}
 @keyframes xmBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.965)}}
-.tori .xm-p1{right:72px;bottom:100%}
-.tori .xm-p2{right:52px;top:0;translate:0 -100%}
-.tori .xm-p3{left:84px;top:0;translate:0 -100%}
+.xm-p1{right:72px;bottom:100%}
+.xm-p2{right:52px;top:0;translate:0 -100%}
+.xm-p3{left:84px;top:0;translate:0 -100%}
 .xm-p3 .xm-zz{color:var(--leaf);text-shadow:none}
 .xm-zz{position:absolute;right:-10px;top:-16px;width:34px;height:34px;font:400 19px/1 "Yomogi","Zen Maru Gothic",cursive;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .xm-p2 .xm-zz{color:var(--leaf);text-shadow:none}
 .xm-zz b{position:absolute;left:0;bottom:0;font-weight:400;opacity:0;animation:xmZz 3.6s ease-out infinite}
 .xm-zz b+b{animation-delay:1.2s;font-size:15px}.xm-zz b+b+b{animation-delay:2.4s;font-size:12px}
 @keyframes xmZz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(16px,-22px)}}
-@media(max-width:700px){.tori .xm-p3{left:44px}.tori .xm-p1{right:26px}.tori .xm-p2{right:20px}.xm-perch .sp{width:50px}.xm-perch .sw{width:35px;margin-bottom:-8px}.xb .fsp{width:48px}.xb .fsw{width:56px}}
+@media(max-width:700px){.xm-p3{left:44px}.xm-p1{right:26px}.xm-p2{right:20px}.xm-perch .sp{width:50px}.xm-perch .sw{width:35px;margin-bottom:-8px}.xb .fsp{width:48px}.xb .fsw{width:56px}}
 @media(prefers-reduced-motion:reduce){.xm-perch svg,.xm-zz b{animation:none}.xm-zz b{opacity:.8}.xm-zz b+b{transform:translate(8px,-10px)}.xm-zz b+b+b{transform:translate(16px,-20px)}}
-/* ===== クリスマス装飾 ここまで ===== */
+/* ===== スズメとツバメ・クリスマスの雪 ここまで ===== */
 /* ===== お正月装飾 ここから（1月1日〜1月7日だけ表示） ===== */
 .nyd{display:none}
 .ny .nyd{display:block}
@@ -381,10 +374,11 @@ footer .grass{position:absolute;left:0;right:0;top:-38px;width:100%;height:40px;
 @media(prefers-reduced-motion:reduce){.ny-m,.ny-m img{animation:none!important}}
 /* ===== お正月装飾 ここまで ===== */
 </style>
-<script>/* 季節の装飾（日本時間）：クリスマス＝2026年12月25日まで／お正月＝2027年1月1日〜1月7日。期間が過ぎると自動で消えます。
-   手元のプレビュー（localhost）だけ、アドレスの最後に ?oshogatsu を付けるとお正月の表示を確認できます */
-(function(){var n=Date.now(),c=document.documentElement.classList,t=location.hostname==='localhost'&&/[?&]oshogatsu/.test(location.search);
-if(t||(n>=Date.UTC(2026,11,31,15)&&n<Date.UTC(2027,0,7,15)))c.add('ny','tori');else if(n<Date.UTC(2026,11,25,15))c.add('xmas','tori')})()</script>
+<script>/* 季節の装飾（日本時間）：クリスマス＝2026年12月25日まで／お正月＝2027年1月1日〜1月7日。期間が過ぎると自動で消えます。スズメとツバメは一年中表示。
+   手元のプレビュー（localhost）だけ、アドレスの最後に ?oshogatsu でお正月、?kazarinashi で飾りなしの表示を確認できます */
+(function(){var n=Date.now(),c=document.documentElement.classList,q=location.hostname==='localhost'?location.search:'';
+if(/[?&]kazarinashi/.test(q))return;
+if(/[?&]oshogatsu/.test(q)||(n>=Date.UTC(2026,11,31,15)&&n<Date.UTC(2027,0,7,15)))c.add('ny');else if(n<Date.UTC(2026,11,25,15))c.add('xmas')})()</script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -574,40 +568,8 @@ if(h)ul.innerHTML=soon()+h;}).catch(function(){});})();
       '<path d="M17 21.5 L21 24 M21 19.5 L25 22.5 M26 18.5 L29 21.5" stroke="#4f3219" stroke-width="1.5" stroke-linecap="round"/>'+
       '<path d="M16 25.5 C22 26.8 28 26.2 32 24" stroke="#f3e6cf" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></svg>';
   }
-  function fly(){
-    var W=innerWidth,H=innerHeight,ltr=Math.random()<.5;
-    var isSw=Math.random()<.5;
-    var size=isSw?(44+Math.random()*16):(26+Math.random()*10);
-    var y0=H*(.08+Math.random()*.6);
-    var amp=isSw?(26+Math.random()*34):(8+Math.random()*10);
-    var waves=isSw?1.2+Math.random()*.8:4+Math.random()*2;
-    var n=Math.random()<.35?(isSw?2:(Math.random()<.5?2:3)):1;
-    var dur=isSw?(W/150+3.5)*1000*(0.85+Math.random()*.3):(W/80+7)*1000*(0.85+Math.random()*.3);
-    for(var i=0;i<n;i++){
-      (function(i){
-        var el=document.createElement('div');el.className='bird '+(isSw?'sw':'sp');
-        el.style.setProperty('--w',(size*(i?0.88:1))+'px');
-        el.style.setProperty('--f',isSw?((.34+Math.random()*.12)+'s'):((.14+Math.random()*.06)+'s'));
-        el.innerHTML=isSw?swallow():sparrow();
-        sky.appendChild(el);
-        var oy=i*(size*.7)*(i%2?1:-1), ox=i*size*1.3;
-        var x0=ltr?-100-ox:W+100+ox, x1=ltr?W+100:-100;
-        var flip=ltr?1:-1, k=[];
-        for(var t=0;t<=20;t++){
-          var p=t/20, x=x0+(x1-x0)*p, ph=p*Math.PI*waves+i, y, r;
-          if(isSw){ y=y0+oy+Math.sin(ph)*amp; r=Math.cos(ph)*-14; }
-          else { y=y0+oy-Math.abs(Math.sin(ph))*amp*2+amp; r=Math.cos(ph)*(Math.sin(ph)>0?-8:8); }
-          k.push({transform:'translate('+x+'px,'+y+'px) scaleX('+flip+') rotate('+r+'deg)'});
-        }
-        var a=el.animate(k,{duration:dur,easing:'linear',delay:i*(isSw?140:220)});
-        a.onfinish=function(){el.remove()};
-      })(i);
-    }
-  }
-  // クリスマス・お正月の装飾の間は、鳥が飛んできてひと休みする。クリスマスはページ全体に雪、お正月は空に凧
-  var cls=document.documentElement.classList,tori=cls.contains('tori');
-  function loop(){ if(!document.hidden) fly(); setTimeout(loop,9000+Math.random()*12000); }
-  if(!tori){ setTimeout(function(){fly();loop();},3500); return; }
+  // 鳥はいつも、飛んできてひと休みする。クリスマスはページ全体に雪、お正月は空に凧
+  var cls=document.documentElement.classList;
   // 止まり木の鳥：飛んできて、思い思いに過ごして（跳ねる・振り向く・さえずる・ついばむ・居眠り）、また飛んでいく
   function rnd(a,b){return a+Math.random()*(b-a)}
   function hop(u,dir,n,cb){
